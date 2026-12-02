@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "description": "a express.js api for eurosong votes",
   "license": "ISC",
-  "author": "",
+  "author": "Gursimransingh Gurdeep",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon index.js"
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   }, 
   "dependencies": {
     "@prisma/client": "^6.17.1",

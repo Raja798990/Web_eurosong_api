@@ -18,11 +18,15 @@ router.get('/', async (req, res) => {
 })
 
 // ------------
-// Add sonog
+// Add song
 // ------------
 router.post('/', async (req, res) => {
-  let artistId = req.body.artist_id;
-  let songName = req.body.name;
+  let artistId = Number(req.body.artist_id);
+  let songName = typeof req.body.name === "string" ? req.body.name.trim() : "";
+
+  if (!Number.isInteger(artistId) || songName === "") {
+    return res.status(400).json({ error: "artist_id (number) and name are needed" });
+  }
 
   const newSong = await prisma.songs.create({
         data: {

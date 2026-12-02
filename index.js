@@ -22,7 +22,15 @@ app.use('/ranking',rankingRouter);
 app.use('/songs',songsRouter);
 app.use('/voting',votingRouter);
 
-console.log("...SERVER IS RUNNING...");
+// if something goes wrong in a route, send a short error back
+// instead of showing the full error (that can leak details about the database)
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: "Something went wrong" });
+});
 
-app.listen(3000);
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log("...SERVER IS RUNNING on port " + port + "...");
+});
 

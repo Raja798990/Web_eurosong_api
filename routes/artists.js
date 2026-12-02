@@ -19,6 +19,12 @@ router.get('/', async (req, res) => {
 // return succes
 // ------------
 router.post('/', async(req, res) => {
+  const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+  if (name === "" || name.length > 255) {
+    return res.status(400).json({ error: "name is required (max 255 characters)" });
+  }
+  req.body.name = name;
+
   // Check if artist with a name is already in the database
   // similar as SELECT * FROM Artists WHERE name LIKE 'dj ghost'
   const checkArtist = await prisma.artists.findMany({
@@ -49,7 +55,10 @@ router.post('/', async(req, res) => {
 // Delete artist
 // ------------
 router.delete('/:id', async(req, res) => {
-  const deletedArtistId = req.params.id;
+  const deletedArtistId = parseInt(req.params.id);
+  if (isNaN(deletedArtistId)) {
+    return res.status(400).json({ error: "id must be a number" });
+  }
 
   const deleteArtist = await prisma.artists.delete({
     where: {
@@ -64,8 +73,11 @@ router.delete('/:id', async(req, res) => {
 // Update artist
 // ------------
 router.put('/:id', async(req, res) => {
-  const updatedArtistId = req.params.id;
-  const updatedName = req.body.name;
+  const updatedArtistId = parseInt(req.params.id);
+  const updatedName = typeof req.body.name === "string" ? req.body.name.trim() : "";
+  if (isNaN(updatedArtistId) || updatedName === "") {
+    return res.status(400).json({ error: "a number id and a name are needed" });
+  }
 
   const updatedArtist = await prisma.artists.update({
     where: {
